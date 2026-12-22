@@ -1,0 +1,10 @@
+packages: []
+allowBuilds:
+  esbuild: true
+peerDependencyRules:
+  allowedVersions:
+    "@cdktn/awscc>cdktn": 0.26.0-awscdkbridge.6
+    "@cdktn/provider-aws>cdktn": 0.26.0-awscdkbridge.6
+    "@cdktn/provider-cloudflare>cdktn": 0.26.0-awscdkbridge.6
+overrides:
+  aws-cdk-lib: "file:pkgs/aws-cdk-lib.tgz"

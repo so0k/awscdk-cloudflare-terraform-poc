@@ -1,0 +1,32 @@
+# settings and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# deployment state, plans, synthesized output (they hold account, zone and resource ids)
+.cdk-engine/
+cdk.out/
+cdk.context.json
+.plan-copy/
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+logs/
+evidence.txt
+
+# tools and unpublished packages
+node_modules/
+pkgs/
+cli/
+cli.tfrc
+.plugin-cache/
+
+# earlier version and local notes
+previous/
+handler.js
+README.txt
+
+.DS_Store

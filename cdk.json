@@ -1,0 +1,5 @@
+{
+  "app": "node node_modules/tsx/dist/cli.mjs app.ts",
+  "plugin": ["@cdktn/awscdk-engine"],
+  "engines": { "terraform": { "lockTimeout": "120s" } }
+}

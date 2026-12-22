@@ -1,0 +1,17 @@
+{
+  "name": "cdktn-cf-poc",
+  "private": true,
+  "dependencies": {
+    "@cdktn/awscc": "file:pkgs/cdktn-awscc.tgz",
+    "@cdktn/awscdk-backend": "file:pkgs/cdktn-awscdk-backend.tgz",
+    "@cdktn/provider-aws": "26.1.0",
+    "@cdktn/provider-cloudflare": "17.0.2",
+    "@types/node": "^22.0.0",
+    "aws-cdk-lib": "file:pkgs/aws-cdk-lib.tgz",
+    "cdktn": "file:pkgs/cdktn.tgz",
+    "constructs": "10.8.1",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.3",
+    "esbuild": "0.28.2"
+  }
+}
