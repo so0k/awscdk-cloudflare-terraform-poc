@@ -17,7 +17,10 @@ get() { echo "== GET $1"; curl -sS -o /tmp/cfpoc.body -D - --max-time 20 "$1" 2>
   ips=$(curl -s https://www.cloudflare.com/ips-v4)
   for ip in $(dig +short "$H" A); do python3 -c 'import ipaddress,sys; ip=ipaddress.ip_address(sys.argv[1]); print(sys.argv[1], "in Cloudflare range:", any(ip in ipaddress.ip_network(n) for n in sys.argv[2].split()))' "$ip" "$ips"; done
   echo
-  get "https://$H/"
+  get "https://$H/"; get "https://$H/join.html"
+  echo "== live room: a phone gets an id, sends twice (expect 202, then 429)"
+  id=$(curl -sS --max-time 20 -X POST "https://$H/api/rooms/VRFY/phones" | jq -r .phone)
+  for i in 1 2; do curl -sS --max-time 20 -o /dev/null -w "send $i: %{http_code}\n" -X POST -H "x-phone: $id" -d Cloudflare "https://$H/api/rooms/VRFY/crossings"; done; echo
   get "https://$H/time"; get "https://$H/time"
   get "https://$H/cached/time"; get "https://$H/cached/time"
   echo "== default execute-api endpoint (disableExecuteApiEndpoint: true, expect refusal)"

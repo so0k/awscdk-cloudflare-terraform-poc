@@ -17,6 +17,12 @@ cdk.context.json
 logs/
 evidence.txt
 
+# provider classes, written by `pnpm run get`
+.gen/
+
+# the built site
+site/dist/
+
 # tools and unpublished packages
 node_modules/
 pkgs/

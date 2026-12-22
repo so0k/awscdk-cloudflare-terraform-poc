@@ -1,0 +1,89 @@
+.legend { position: fixed; z-index: 2; left: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--muted); }
+.legend i, .targets i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .5rem; }
+footer { z-index: 3; }
+.pick, .targets, .commands { display: flex; gap: .5rem; margin-top: 1.5rem; }
+.pick { flex-wrap: wrap; }
+.targets, .commands { flex-direction: column; margin-top: 1rem; }
+.copy .pick button, .copy .targets button, .copy .commands button, .copy .quiet { margin: 0; padding: .625rem .875rem; font-size: .9375rem; font-weight: 500; text-align: left; color: var(--text); background: rgb(24 31 31 / .94); border: 1px solid #2c3736; border-radius: 8px; }
+.copy .pick button:hover, .copy .targets button:hover, .copy .commands button:hover, .copy .quiet:hover { border-color: #587069; }
+.copy .pick [aria-selected='true'], .copy .pick [aria-pressed='true'], .copy .targets [aria-checked='true'], .copy .commands [aria-pressed='true'] { background: #0d3427; border-color: var(--mint); }
+.targets button { display: flex; align-items: center; }
+.targets small { margin-left: auto; padding-left: 1rem; color: var(--muted); font-size: .8125rem; font-weight: 400; text-align: right; }
+.copy .commands button { font: 500 .8125rem/1.5 'JetBrains Mono Variable', monospace; overflow-wrap: anywhere; }
+.commands span { color: var(--mint); }
+.copy .quiet { margin-top: 1rem; }
+.copy .adds { font-size: 1rem; }
+.copy .adds, .copy .targets { display: none; }
+.adds b { color: var(--mint); font: 500 .875rem 'JetBrains Mono Variable', monospace; }
+.copy p code { font: 500 .9em 'JetBrains Mono Variable', monospace; color: var(--text); }
+#ports .code { margin-top: 1rem; }
+section.hero { padding-top: clamp(5rem, 11vh, 7rem); }
+section.hero h1 { font-size: clamp(2.25rem, 3.85vw, 5rem); }
+section.hero .copy p { max-width: none; margin-top: .75rem; }
+.mono.plain { stroke: none; }
+#option .link { display: block; width: fit-content; }
+section.wide { align-items: flex-start; }
+section.wide::before { content: none; }
+#graph { align-items: flex-start; }
+#graph .copy { width: min(60rem, 100%); position: sticky; top: 84px; }
+
+.map { position: absolute; inset: 0; width: 100%; height: 100%; font-family: 'Inter Variable', system-ui, sans-serif; user-select: none; }
+.fade { transition: opacity .4s; }
+.name { font-size: 17px; font-weight: 600; paint-order: stroke; stroke: #0b0f0f; stroke-width: 6px; stroke-linejoin: round; transition: fill .3s; }
+.team { font-size: 16px; font-weight: 600; fill: #dfe7e4; }
+.gate { font-size: 17px; font-weight: 500; fill: #fff; }
+.small { font-size: 14px; fill: #a3afab; }
+.scrim { width: 41%; pointer-events: none; }
+.quip { font-size: 21px; font-weight: 500; fill: #f4f8f6; }
+.remark { transition: transform .55s cubic-bezier(.3, .7, .2, 1), opacity .55s; }
+.remark-in { animation: remark-in .45s ease-out both; }
+@keyframes remark-in { from { opacity: 0; transform: translateY(-14px); } }
+.thinking-dot { animation: thinking 1.1s ease-in-out infinite; }
+@keyframes thinking { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-8px); opacity: 1; } }
+.thinking-ring { transform-box: fill-box; transform-origin: center; animation: thinking-ring 1.4s linear infinite; }
+@keyframes thinking-ring { to { transform: rotate(360deg); } }
+.hub { cursor: pointer; outline: none; }
+.hub:hover rect, .hub:focus-visible rect { fill: #0d3427; }
+.count { font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.count.leads { font-weight: 700; }
+.small.bright { font-size: 13px; font-weight: 500; fill: #eef3f1; }
+.mono { font: 500 14px 'JetBrains Mono Variable', monospace; white-space: pre; paint-order: stroke; stroke: #0b0f0f; stroke-width: 5px; stroke-linejoin: round; }
+.mono.big { font-size: 20px; }
+.tile { transition: x .35s, y .35s, width .35s, height .35s, rx .35s, stroke .3s, fill .3s; }
+.glyph { transition: opacity .35s .1s; }
+.stop.picks { cursor: pointer; outline: none; }
+.stop.picks:hover .tile, .stop.picks:focus-visible .tile { stroke: #1fe39b; }
+.stop.picks:focus-visible .hit, .stop.picks:focus-visible > rect:first-of-type { stroke: #1fe39b; stroke-width: 2px; }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 2.2s ease-out infinite; }
+@keyframes ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.15); opacity: 0; } }
+.draw { stroke-dasharray: 1; animation: draw .9s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tag-in { animation: tag-in .4s .5s both; }
+@keyframes tag-in { from { opacity: 0; } }
+/* The port view opens from its interchange: --grow goes from 0 to 1 with the scroll. */
+.grow { stroke-dasharray: 1 1; }
+.grow.in { stroke-dashoffset: calc(var(--grow, 1) - 1); }
+.grow.out { stroke-dashoffset: calc(1 - var(--grow, 1)); }
+.arrive { opacity: calc((var(--grow, 1) - .7) * 4); }
+.hub-name { font-family: 'JetBrains Mono Variable', monospace; font-weight: 500; }
+.mono.port-name { font-size: 16px; }
+.heart { opacity: 0; animation: heart 24s linear infinite; }
+@keyframes heart { 0% { opacity: 0; transform: translate(0, 0); } .8% { opacity: 1; } 5% { opacity: .75; } 11% { opacity: 0; transform: translate(var(--drift), -190px); } 100% { opacity: 0; transform: translate(var(--drift), -190px); } }
+.flow { stroke-dasharray: 26 640; animation: flow 6s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 666; } to { stroke-dashoffset: 0; } }
+.train { animation: train 2s cubic-bezier(.45, .1, .55, .95) both; }
+@keyframes train { from { transform: translateX(0); } to { transform: translateX(392px); } }
+.pip { transition: width .4s, fill .3s; }
+.code.out .tf { opacity: .35; text-decoration: line-through; }
+.copy .commands button { white-space: pre-wrap; }
+.legend { transition: opacity .3s; }
+nav a[aria-current]:not(:hover, :focus-visible) span { opacity: 0; }
+nav:hover a[aria-current] span { opacity: 1; }
+@media (max-width: 800px) {
+  .legend, [data-port] { display: none; }
+  header { background: linear-gradient(rgb(9 13 13 / .95) 55%, transparent); }
+  .copy .commands button { font-size: .625rem; padding-inline: .75rem; }
+  #graph { align-items: flex-end; } #graph .copy { position: static; }
+  .copy .targets { display: flex; } .copy .adds { display: block; } .targets small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .flow { display: none; } .remark { transition: none; } .remark-in, .draw, .tag-in, .ring, .thinking-dot, .thinking-ring { animation: none; } .train { animation-duration: .01s; } }

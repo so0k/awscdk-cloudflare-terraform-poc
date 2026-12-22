@@ -1,0 +1,11 @@
+{
+  "language": "typescript",
+  "app": "node node_modules/tsx/dist/cli.mjs app.ts",
+  "sendCrashReports": "false",
+  "terraformProviders": [
+    "anthropics/anthropic@0.5.0",
+    "vercel/vercel@5.33.4",
+    "hashicorp/random@3.9.1"
+  ],
+  "projectId": "4cd0c620-4769-436c-8e53-fecead741fb2"
+}
