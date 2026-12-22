@@ -1,0 +1,4 @@
+# Keeps this site separate from the CDK app's workspace, overrides and lockfile
+packages: []
+allowBuilds:
+  esbuild: true

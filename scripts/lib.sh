@@ -27,3 +27,5 @@ LOGS=$R/logs; mkdir -p "$LOGS"
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text) || exit 1
 WS=$R/.cdk-engine/terraform/$ACCOUNT/us-east-1/$STACK_PREFIX   # the engine's workspace (state lives here)
 cd "$R" || exit 1
+# The pages the app publishes
+build_site() { (cd site && pnpm install --frozen-lockfile --silent && pnpm run build) > "$LOGS/site-build.log" 2>&1 || { tail -30 "$LOGS/site-build.log"; exit 1; }; }
